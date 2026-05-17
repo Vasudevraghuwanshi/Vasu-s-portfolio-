@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mitti & Brew — Artisan Café</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #f5ede0;
+      --dark: #1a1008;
+      --brown: #6b3f1f;
+      --amber: #c8702a;
+      --sand: #e8d5b7;
+      --text: #2e1a0e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 2.5rem;
+      background: rgba(245,237,224,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(107,63,31,0.12);
+      animation: slideDown 0.7s ease both;
+    }
+    @keyframes slideDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--brown);
+      letter-spacing: 0.02em;
+    }
+    .logo span { color: var(--amber); font-style: italic; }
+
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--amber); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 70px;
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 4rem 3rem 4rem 4rem;
+      animation: fadeUp 0.9s 0.2s ease both;
+    }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--amber);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+      width: fit-content;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+    }
+    h1 em { color: var(--amber); font-style: italic; }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: #6b5540;
+      line-height: 1.8;
+      max-width: 400px;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      border: none;
+    }
+    .btn-primary { background: var(--brown); color: #fff; }
+    .btn-primary:hover { background: var(--amber); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(107,63,31,0.3); }
+    .btn-outline { background: transparent; color: var(--brown); border: 1.5px solid var(--brown); }
+    .btn-outline:hover { background: var(--brown); color: #fff; transform: translateY(-2px); }
+
+    .hero-right {
+      position: relative;
+      background: var(--dark);
+      overflow: hidden;
+      animation: fadeIn 1.2s 0.4s ease both;
+    }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+    .hero-img-bg {
+      width: 100%; height: 100%;
+      background:
+        radial-gradient(ellipse at 60% 40%, rgba(200,112,42,0.35) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(107,63,31,0.4) 0%, transparent 50%),
+        linear-gradient(135deg, #1a1008 0%, #2e1a0e 50%, #1a0e06 100%);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .coffee-art {
+      font-size: 8rem;
+      filter: drop-shadow(0 0 40px rgba(200,112,42,0.5));
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .hero-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: rgba(245,237,224,0.7);
+      font-size: 1rem;
+      text-align: center;
+      padding: 0 2rem;
+    }
+
+    .steam {
+      position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 8px;
+    }
+    .steam span {
+      width: 3px; border-radius: 10px;
+      background: linear-gradient(to top, rgba(255,255,255,0.3), transparent);
+      animation: rise 2s ease-in-out infinite;
+    }
+    .steam span:nth-child(1) { height: 40px; animation-delay: 0s; }
+    .steam span:nth-child(2) { height: 55px; animation-delay: 0.4s; }
+    .steam span:nth-child(3) { height: 35px; animation-delay: 0.8s; }
+    @keyframes rise {
+      0%, 100% { opacity: 0; transform: translateY(0) scaleX(1); }
+      50% { opacity: 1; transform: translateY(-30px) scaleX(1.5); }
+    }
+
+    /* ── STATS ── */
+    .stats {
+      background: var(--dark);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+    .stat {
+      flex: 1; max-width: 200px;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      animation: fadeUp 0.7s ease both;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--amber);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: rgba(245,237,224,0.5);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    /* ── MENU ── */
+    .menu { padding: 6rem 4rem; }
+
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-tag {
+      display: inline-block;
+      color: var(--amber);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--dark);
+      line-height: 1.2;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .menu-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.8rem;
+      border: 1px solid var(--sand);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--brown), var(--amber));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .menu-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(107,63,31,0.12); }
+    .menu-card:hover::before { transform: scaleX(1); }
+
+    .menu-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .menu-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .menu-desc {
+      font-size: 0.85rem;
+      color: #8a6a52;
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+    .menu-footer { display: flex; justify-content: space-between; align-items: center; }
+    .menu-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--amber);
+      font-weight: 700;
+    }
+    .menu-badge {
+      font-size: 0.7rem;
+      background: var(--cream);
+      color: var(--brown);
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      background: var(--dark);
+      padding: 6rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .about-box {
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    .about-box:nth-child(1) { background: var(--brown); grid-row: span 2; display: flex; flex-direction: column; justify-content: center; }
+    .about-box:nth-child(2) { background: var(--amber); }
+    .about-box:nth-child(3) { background: rgba(245,237,224,0.07); border: 1px solid rgba(245,237,224,0.1); }
+    .about-box-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .about-box h3 { font-family: 'Playfair Display', serif; font-size: 1rem; color: #fff; }
+    .about-box p { font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 0.3rem; }
+
+    .about-content h2 { color: var(--cream); margin-bottom: 1.5rem; }
+    .about-content p {
+      color: rgba(245,237,224,0.65);
+      line-height: 1.9;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      padding: 6rem 4rem;
+      text-align: center;
+      background: var(--cream);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      max-width: 800px;
+      margin: 3rem auto 0;
+    }
+    .contact-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      border: 1px solid var(--sand);
+      transition: transform 0.2s;
+    }
+    .contact-card:hover { transform: translateY(-4px); }
+    .contact-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .contact-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .contact-card p { font-size: 0.85rem; color: #8a6a52; line-height: 1.6; }
+    .contact-card a { color: var(--amber); text-decoration: none; }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center; gap: 0.7rem;
+      background: #25d366;
+      color: #fff;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      margin-top: 2.5rem;
+      transition: all 0.25s;
+      box-shadow: 0 6px 20px rgba(37,211,102,0.3);
+    }
+    .whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(37,211,102,0.4); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      text-align: center;
+      padding: 2rem;
+      color: rgba(245,237,224,0.35);
+      font-size: 0.8rem;
+    }
+    footer span { color: var(--amber); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { height: 300px; }
+      .hero-left { padding: 2rem; }
+      .stats { flex-wrap: wrap; }
+      .menu, .contact { padding: 4rem 1.5rem; }
+      .about { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Mitti <span>&</span> Brew</div>
+  <ul>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">☕ Est. 2020 · Chhindwara</span>
+    <h1>Where Every Cup Tells a <em>Story</em></h1>
+    <p class="hero-desc">Handcrafted brews, local flavors, and a corner that feels like home. Slow down, sip deep, and stay awhile.</p>
+    <div class="btn-group">
+      <a href="#menu" class="btn btn-primary">Explore Menu</a>
+      <a href="#contact" class="btn btn-outline">Find Us</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-bg">
+      <div class="coffee-art">☕</div>
+      <p class="hero-quote">"A good cup of coffee is a hug in a mug."</p>
+    </div>
+    <div class="steam">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><span class="stat-num">20+</span><span class="stat-label">Brew Varieties</span></div>
+  <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Happy Customers</span></div>
+  <div class="stat"><span class="stat-num">5★</span><span class="stat-label">Avg Rating</span></div>
+  <div class="stat"><span class="stat-num">4 yrs</span><span class="stat-label">Serving You</span></div>
+</div>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="section-header">
+    <span class="section-tag">Our Offerings</span>
+    <h2>Handcrafted with Love</h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <span class="menu-emoji">☕</span>
+      <div class="menu-name">Signature Cold Brew</div>
+      <div class="menu-desc">Steeped 18 hours, served over ice with a hint of vanilla and brown sugar.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹120</span>
+        <span class="menu-badge">Bestseller</span>
+      </div>
+    </div>
+    <div class="menu-card">
+      <span class="menu-emoji">🧋</span>
+      <div class="menu-name">Masala Chai Latte</div>
+      <div class="menu-desc">Our dadi's recipe — cardamom, ginger, and fresh milk frothed to perfection.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹80</span>
+        <span class="menu-badge">Local Fav</span>
+      </div>
+    </div>
+    <div class="menu-card">
+      <span class="menu-emoji">🥐</span>
+      <div class="menu-name">Butter Croissant</div>
+      <div class="menu-desc">Flaky, golden, baked fresh every morning. Pairs perfectly with your brew.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹60</span>
+        <span class="menu-badge">Fresh Daily</span>
+      </div>
+    </div>
+    <div class="menu-card">
+      <span class="menu-emoji">🍰</span>
+      <div class="menu-name">Coffee Walnut Cake</div>
+      <div class="menu-desc">Rich espresso sponge layered with whipped cream and crunchy walnuts.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹90</span>
+        <span class="menu-badge">Chef's Pick</span>
+      </div>
+    </div>
+    <div class="menu-card">
+      <span class="menu-emoji">🌿</span>
+      <div class="menu-name">Matcha Mist</div>
+      <div class="menu-desc">Japanese ceremonial matcha blended with oat milk and a touch of honey.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹110</span>
+        <span class="menu-badge">Vegan</span>
+      </div>
+    </div>
+    <div class="menu-card">
+      <span class="menu-emoji">🫙</span>
+      <div class="menu-name">Mango Cold Foam</div>
+      <div class="menu-desc">Seasonal Alphonso mango cold foam over chilled black coffee. Summer special.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹130</span>
+        <span class="menu-badge">Seasonal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-box">
+      <div class="about-box-icon">🌱</div>
+      <h3>Locally Sourced</h3>
+      <p>Beans from Coorg, milk from local farms</p>
+    </div>
+    <div class="about-box">
+      <div class="about-box-icon">❤️</div>
+      <h3>Made with Love</h3>
+      <p>Every cup crafted by hand</p>
+    </div>
+    <div class="about-box">
+      <div class="about-box-icon">🪑</div>
+      <h3>Cozy Seating</h3>
+      <p>Indoor + outdoor seating for 40+</p>
+    </div>
+  </div>
+  <div class="about-content">
+    <span class="section-tag">Our Story</span>
+    <h2>A Little Café with a Big Heart</h2>
+    <p>Mitti & Brew was born from a simple idea — that great coffee and great conversation can transform an ordinary day into something memorable.</p>
+    <p>Nestled in the heart of Chhindwara, we source our beans from small farms in Coorg and brew everything by hand. No machines, no shortcuts — just skill, patience, and passion.</p>
+    <a href="#contact" class="btn btn-primary" style="margin-top:0.5rem;">Come Visit Us</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <span class="section-tag">Come Find Us</span>
+    <h2>We'd Love to See You</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-icon">📍</div>
+      <h3>Location</h3>
+      <p>Near Gandhi Chowk<br>Chhindwara, MP 480001</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">🕐</div>
+      <h3>Hours</h3>
+      <p>Mon–Sat: 8am – 9pm<br>Sunday: 9am – 7pm</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">📞</div>
+      <h3>Call Us</h3>
+      <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+    </div>
+  </div>
+  <a href="https://wa.me/919876543210?text=Hi!%20I%20want%20to%20know%20more%20about%20Mitti%20%26%20Brew" class="whatsapp-btn" target="_blank">
+    💬 Chat on WhatsApp
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 <span>Mitti & Brew</span> · Made with ☕ in Chhindwara, Madhya Pradesh</p>
+</footer>
+
+</body>
+</html>
